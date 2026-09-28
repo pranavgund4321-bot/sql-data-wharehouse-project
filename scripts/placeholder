@@ -1,23 +1,52 @@
+----Creating a database fro our project with the schemas which will be our three layers bronz, silver, and gold
+
+
 USE master;
 GO
 
 -- Drop and recreate the 'DataWarehouseAnalytics' database
-IF EXISTS (SELECT 1 FROM sys.databases WHERE name = 'DataWarehouseAnalytics')
+IF EXISTS (SELECT 1 FROM sys.databases WHERE name = 'DataWarehouse')
 BEGIN
     ALTER DATABASE DataWarehouseAnalytics SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
-    DROP DATABASE DataWarehouseAnalytics;
+    DROP DATABASE DataWarehouse;
 END;
 GO
 
--- Create the 'DataWarehouseAnalytics' database
-CREATE DATABASE DataWarehouseAnalytics;
+-- Create the 'DataWarehouse' database
+CREATE DATABASE DataWarehouse;
 GO
 
-USE DataWarehouseAnalytics;
+USE DataWarehouse;
 GO
 
 -- Create Schemas
 
 CREATE SCHEMA gold;
 GO
+
+---Creating tables---
+
+IF OBJECT_ID('bronze.final_edited_data','U') IS NOT NULL
+  DROP TABLE bronze.final_edited_data;
+CREATE TABLE bronze.final_edited_data(
+ lat FLOAT,
+ lon FLOAT,
+ event_only_date DATE,
+ event_only_id INT,
+ lable INT,);
+
+ IF OBJECT_ID('data','U') IS NOT NULL
+  DROP TABLE data;
+CREATE TABLE bronze.data(
+ duration INT,
+ pluse INT,
+ maxplus INT,
+ calories FLOAT );
+
+ IF OBJECT_ID('bollywood','U') IS NOT NULL
+  DROP TABLE bollywood;
+ CREATE TABLE bronze.bollywood(
+  movie NVARCHAR,
+  lead_actor NVARCHAR);
+
 
