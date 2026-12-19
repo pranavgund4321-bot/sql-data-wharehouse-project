@@ -59,6 +59,3 @@ This repository implements an enterprise-grade **Data Warehouse Architecture** f
    SELECT * FROM gold.vw_landslide_summary;
    ```
 
----
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
