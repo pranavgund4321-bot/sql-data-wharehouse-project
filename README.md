@@ -40,6 +40,10 @@ This repository implements an enterprise-grade **Data Warehouse Architecture** f
 ├── test/                            # Unit tests and validation scripts
 └── LICENSE                          # Project license
 ```
+## Project Architecture
+
+<img width="604" height="485" alt="Screenshot 2026-10-02 201809" src="https://github.com/user-attachments/assets/76e2653c-7553-47b0-a8ae-7edc5c021a24" />
+
 
 ---
 
